@@ -1,0 +1,31 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <title>Valentine?</title>
+</head>
+<body>
+  <div class="card" id="card">
+    <h2 id="question">{{ person }}, will you be my Valentine? 💘</h2>
+    <p class="sig">— {{ asker }}</p>
+    <p id="status" class="status"></p>
+
+    <div id="btnArea" class="btn-area">
+      <button id="yesBtn" class="btn yes">Yes 💖</button>
+      <button id="noBtn" class="btn no">No 🙈</button>
+    </div>
+
+    <form id="yesForm" method="post" action="{{ url_for('yes') }}" style="display:none;">
+      <input type="hidden" name="person" value="{{ person }}">
+    </form>
+  </div>
+
+  <script>
+    window.NO_MESSAGES = {{ no_messages|tojson }};
+    window.PERSON = {{ person|tojson }};
+  </script>
+  <script src="{{ url_for('static', filename='app.js') }}"></script>
+</body>
+</html>

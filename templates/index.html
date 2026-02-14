@@ -1,0 +1,15 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <title>Special Message</title>
+</head>
+<body>
+  <div class="card">
+    <h1>✉ Special Message from {{ asker }} ✉</h1>
+    <a class="btn" href="{{ url_for('name') }}">Open Message ✉</a>
+  </div>
+</body>
+</html>
